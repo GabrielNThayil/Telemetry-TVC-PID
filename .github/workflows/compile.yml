@@ -1,0 +1,19 @@
+name: compile
+
+on: [push, pull_request]
+
+jobs:
+  arduino-uno:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:uno
+          sketch-paths: |
+            - ./
+          libraries: |
+            - name: DHT sensor library
+            - name: Adafruit MPU6050
+            - name: Adafruit Unified Sensor
+            - name: Servo
